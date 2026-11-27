@@ -1,0 +1,43 @@
+imax    1 number of bins
+jmax    2 number of processes minus 1
+kmax    * number of nuisance parameters
+--------------------------------------------------------------------------------
+shapes * CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB YEAR_2016_RANGE_1650_1800_SideBand_MASSPOINT_4500_1fb_varbin.root CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB/$PROCESS CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB/$PROCESS_$SYSTEMATIC
+shapes radion CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB YEAR_2016_RANGE_1650_1800_SideBand_MASSPOINT_4500_1fb_varbin.root CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB/radion$MASS CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB/radion$MASS_$SYSTEMATIC
+--------------------------------------------------------------------------------
+bin          CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB 
+observation  0.0             
+--------------------------------------------------------------------------------
+bin                               CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB 
+process                           top             others          radion          
+process                           1               2               0               
+rate                              2.73593         0.197103        6.74867e-05     
+--------------------------------------------------------------------------------
+Unclust                   lnN     -               1.01            1.01            
+boostedDeepTauid          lnN     -               1.2             1.2             
+btagmediumWeightbc        shape   -               1               1               
+btagmediumWeightbc2016    shape   -               1               1               
+btagmediumWeightlight     shape   -               1               1               
+btagmediumWeightlight2016 shape   -               1               1               
+eleidWeight               lnN     -               1.004           1.004           
+elerecoWeight             lnN     -               1.004           1.004           
+ewkWDeborahsWeight        shape   -               1               -               
+ewkZDeborahsWeight        shape   -               1               -               
+hbblooseWeight            lnN     -               -               1.05            
+hpstauidWeight            shape   -               1               1               
+jer                       lnN     -               1.01            1.01            
+lumi2016                  lnN     -               1.01            1.01            
+lumi_161718               lnN     -               1.006           1.006           
+metsfWeight               lnN     -               1.012           1.012           
+muonidWeight              lnN     -               1.01            1.01            
+muonisoWeight             lnN     -               1.001           1.001           
+pdf                       shape   -               1               1               
+pileupcorrWeight          shape   -               1               1               
+qcdWWeightFac             shape   -               1               -               
+qcdWWeightRen             shape   -               1               -               
+qcdZTo2LWeightFac         shape   -               1               -               
+qcdZTo2LWeightRen         shape   -               1               -               
+qcdscalefacto             shape   -               1               1               
+qcdscalerenorm            shape   -               1               1               
+rate_top_lt_2016_1650_1800 rateParam CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB top 1.0 [0.01,3]
+CHANNEL_lt_YEAR_2016_RANGE_1650_1800_SB autoMCStats 50 0 1
