@@ -1,0 +1,368 @@
+from numbers import Integral
+import ROOT
+import argparse  ##Importing root and package to take arguments 
+#from variables import *
+import os
+from array import array
+import glob
+from re import search
+import ctypes
+import math
+from array import array
+
+variableAxisTitleDictionary = {"X_m":"X_Mass (GeV)"}
+#variableSettingDictionary = {"X_m":"71, 750, 5010"}
+
+class MakeHistograms(object):
+	#constructor to initialize the objects
+	def __init__(self,RootFilePath,RootFileName, userWeight = "1.0"):
+		self.RootFileName = ROOT.TFile(RootFilePath+RootFileName+'.root')
+		self.HistogramName = None
+		self.userWeight = userWeight
+	
+	def CreateCutString(self,standardCutString,
+					otherCuts,
+					weighting):
+	#cutString = weighting+'*('+standardCutString+' && '
+		if standardCutString != None:
+			cutString =weighting+'*('+'('+standardCutString+')'+' && '
+			if otherCuts!=None:
+				for cut in otherCuts:
+					cutString += '('+cut+')' + ' && '
+		else:
+			cutString=weighting +' && '
+		cutString = cutString[:len(cutString)-3] # removing the && at the very end of the final cutstring
+		cutString+=')'
+		return cutString
+		
+	#Histogram Making member function and storing it in an attribute
+	def StandardDraw(self,theFile,
+				 variable,
+				 standardCutString,
+				 additionalSelections,
+				 histogramName,
+				 theWeight = 'FinalWeighting'):
+		bin_edges = [750, 900, 1050, 1200, 1350, 1500, 1650, 1800, 1950, 2100, 2250, 2500, 2750, 3000, 3250, 3500, 3750, 4000, 4250, 4500, 4750, 5000, 5250, 5500]
+		n_bins = len(bin_edges) - 1
+		theTree = theFile.Get('Events')
+		histogram = ROOT.TH1F(histogramName, "Title", n_bins, array('d', bin_edges))
+		#print (variable+'>>'+histogramName+'('+variableSettingDictionary[variable]+')',
+		#				 self.CreateCutString(standardCutString,
+		#								 additionalSelections,theWeight))
+		
+		#theTree.Draw(variable+'>>'+histogramName+'('+variableSettingDictionary[variable]+')',
+		#		self.CreateCutString(standardCutString,
+		#						additionalSelections,theWeight))
+		theTree.Draw(variable + ">>" + histogramName, self.CreateCutString(standardCutString, additionalSelections, theWeight))
+		try:
+			theHisto = ROOT.gDirectory.Get(histogramName).Clone()
+		except ReferenceError:
+			theHisto = None
+		self.HistogramName=theHisto
+
+def clubHistograms(list,histObjects):
+	clubHist = None
+	for name in list:
+		if histObjects[name].HistogramName != None:
+			if clubHist == None:
+				clubHist = histObjects[name].HistogramName.Clone()
+				continue
+			clubHist.Add(histObjects[name].HistogramName)
+	return clubHist
+
+
+def main():
+
+
+	parser = argparse.ArgumentParser(description='Create a input root files for combine DataCard.')    
+	parser.add_argument('--year',
+						nargs='?',
+						choices=['2016','2017','2018','2016APV'],
+						help='Use the file\'s fake factor weightings when making plots for these files.',
+						required=True)
+	parser.add_argument('--batchMode',
+						help='run in batch mode',
+						action='store_true')
+
+	parser.add_argument('--variables',
+					nargs='+',
+					help='Variables to draw the control plots for',
+					default=["X_m"])
+
+
+	parser.add_argument('--standardCutString','-C1',
+						nargs='?',
+						help='Change the standard cutting definition',
+						default="(HTTvis_deltaR>0)&&(HTTvis_deltaR<1.5)&&(ngood_MediumJets==0)&&(Hbb_Loose==1)&&(X_m>=750)&&(X_m<=5010)&&(abs(Hbb_met_phi)>1)&&(HTTvis_m>20)")
+	
+	parser.add_argument('--Channel',choices=["tt","et","mt","all","lt"], required=True)
+
+	parser.add_argument('--update',help='Update exsiting ROOT file', action='store_true')
+
+	parser.add_argument('--recreate',help='Recreate exsiting ROOT file', action='store_true')
+
+	parser.add_argument('--Path',help='path to the files',required=True)
+
+	args = parser.parse_args()
+
+	if(args.Channel=="tt"):
+		additionalSelections = ["channel==0"]
+	elif(args.Channel=="et"):
+		additionalSelections = ["channel==1"]	 
+	elif(args.Channel=="mt"):
+		additionalSelections = ["channel==2"]	 	   
+	elif(args.Channel=="lt"):
+		additionalSelections = ["(channel==1) || (channel==2)"]	
+
+	ROOT.gStyle.SetOptStat(0)
+	ROOT.gROOT.SetBatch(ROOT.kTRUE)
+
+	#change the standard cut definition if that's available
+
+	
+
+	if args.year == '2016':
+		dataPath = args.Path
+	elif args.year == '2016APV':
+		dataPath = args.Path
+	elif args.year == '2017':
+		dataPath = args.Path
+	elif args.year == '2018':
+		dataPath = args.Path
+
+	#Open all the files that are necessary for plotting .......................#############################
+	#for index in range(len(DatasetNameList)) 
+
+	#Grab all the files
+	fnames = glob.glob(args.Path + "/*.root")
+
+	print(fnames)
+	#List to hold all the dataset names
+	DatasetNameList=[]
+	#List to hold the singal files names
+	SignalNameList =[]
+	#TTbar and single-Top merged into one, rest are merged into others
+	TopNameList =[]
+	OthersNameList=[]
+
+	#One to hold the Data
+	Data_HistoList=[]
+
+	for file in fnames:
+		nameStrip=file.strip()
+		filename = (nameStrip.split('/')[-1]).split('.')[-2]
+		if (not search("Radion",filename)):
+			DatasetNameList.append(filename)
+		else:
+			SignalNameList.append(filename)
+
+		if (search("TTT", filename) or search("ST_", filename)):
+			TopNameList.append(filename)
+		if ((search("DY",filename) and search("M-10to50",filename)) or (search("DY",filename) and search("M-4to50",filename))):
+			OthersNameList.append(filename)
+		if ((search("DY",filename))):
+			if (( not search("M-10to50",filename)) and ((not search("M-4to50",filename)))): 
+				OthersNameList.append(filename)
+		if search("WJet", filename):
+			OthersNameList.append(filename)
+		if search("QCD", filename):
+			OthersNameList.append(filename)
+		if (search("WW", filename) or search("WZ", filename) or search("ZZ", filename)):
+			OthersNameList.append(filename)
+		if (search("MET", filename) or search("Run", filename)):
+			Data_HistoList.append(filename)
+	
+	print ("Signal Samples = [  ",SignalNameList," ]")
+	print ("TTbar plus SingleTop Samples = [  ",TopNameList," ]")
+	print ("Rest of the MC background Samples = [  ",OthersNameList," ]")
+	print ("Data Files = [ ",Data_HistoList," ]")
+	print (">>>SANITY CHECK>>>>")
+	if((len(TopNameList)+len(OthersNameList)+len(Data_HistoList)) == len(DatasetNameList)):
+		print("Grouping success...Sum of groups = ",(len(TopNameList)+len(OthersNameList)+len(Data_HistoList))," Total = ",len(DatasetNameList))
+	else:
+		print("ERROR!#! - Please check the sample grouping")
+
+	########################################################################################################
+	variable = "X_m"
+	Weight_signal = "FinalWeighting*bjetWeight_medium*HbbLooseWeight*Top_pt_rwt*combinedWZgenPtDeborahWeight"
+	Weight_bkg = "FinalWeighting*bjetWeight_medium*Top_pt_rwt*combinedWZgenPtDeborahWeight"
+	if args.update:
+		#outputRootFile= ROOT.TFile(args.year+'_allHists_SignalRegion_1fb_bin60gev.root', 'UPDATE')
+		outputRootFile= ROOT.TFile('StoreRootFiles/Default_AK8pt200GeV_RelIso'+'/'+args.year+'_allHists_SignalRegion_1fb_varbin.root', 'UPDATE')
+	elif args.recreate:
+		outputRootFile= ROOT.TFile('StoreRootFiles/Default_AK8pt200GeV_RelIso'+'/'+args.year+'_allHists_SignalRegion_1fb_varbin.root', 'RECREATE')
+	else:
+		print("Please enter the option to either recreate or update a root file")
+		exit()
+	outputRootFile.cd()
+	RootFiledir = outputRootFile.mkdir(args.Channel + "_" + args.year)
+	RootFiledir.cd()
+	#try:
+	#	variableSettingDictionary[variable] != None
+	#except KeyError:
+	#	print("No defined histogram settings for variable: "+variable)
+	try:
+		variableAxisTitleDictionary[variable]
+	except KeyError:
+		print("No defined title information for variable: "+variable)
+
+	#Before drawing the histograms, we need to get the write weight
+
+
+	def CreateClubAndStoreHists(DatasetNameList,SignalNameList,Weight_signal,Weight_bkg,systematics=None,var=None,verbose=False):
+		#print("This is addtional selections for the channel added to the draw string = ", additionalSelections)
+		DatasetObjects={}
+		for index in range(len(DatasetNameList)) :
+			DatasetObjects[DatasetNameList[index]]=MakeHistograms(dataPath,DatasetNameList[index])
+		for index in range(len(DatasetNameList)):
+			if (search("MET", DatasetNameList[index]) or search("Run", DatasetNameList[index])):
+				DatasetObjects[DatasetNameList[index]].StandardDraw(DatasetObjects[DatasetNameList[index]].RootFileName,
+				variable,
+				args.standardCutString,
+				#args.additionalSelections,
+				additionalSelections,
+				DatasetNameList[index],theWeight='1')
+			else:
+				DatasetObjects[DatasetNameList[index]].StandardDraw(DatasetObjects[DatasetNameList[index]].RootFileName,
+					variable,
+					args.standardCutString,
+					#args.additionalSelections,
+					additionalSelections,
+					DatasetNameList[index],theWeight=Weight_bkg)
+		SignalObjects={}
+		for index in range(len(SignalNameList)):
+			SignalObjects[SignalNameList[index]]=MakeHistograms(dataPath,SignalNameList[index])
+		for index in range(len(SignalNameList)):
+			print (SignalNameList[index])
+			SignalObjects[SignalNameList[index]].StandardDraw(SignalObjects[SignalNameList[index]].RootFileName,
+				variable,
+				args.standardCutString,
+				#args.additionalSelections,
+				additionalSelections,
+				SignalNameList[index],theWeight="0.001*"+Weight_signal)
+		########################Signal-Histogram#############################
+		#Signal_Histo = [SignalObjects["RadionTohhTohtatahbb_narrow_M-1000"].HistogramName.Clone(),SignalObjects["RadionTohhTohtatahbb_narrow_M-2000"].HistogramName.Clone(),SignalObjects["RadionTohhTohtatahbb_narrow_M-3000"].HistogramName.Clone(),SignalObjects["RadionTohhTohtatahbb_narrow_M-4000"].HistogramName.Clone()]
+		#####################################################################
+		####################################TT-Histograms######################################
+		Top_Histo = clubHistograms(TopNameList,DatasetObjects)            
+		Others_Histo = clubHistograms(OthersNameList,DatasetObjects)
+		########################################################################################
+		#########CLUB Data Histograms################################
+		#Should a sumw2 be done for the data histogram? - or it is fine as is??
+		Data_Histo = clubHistograms(Data_HistoList,DatasetObjects)
+		Data_Histo.SetMarkerStyle(20)
+		Data_Histo.SetMarkerSize(0.7)
+
+		if(verbose):
+			print ("Number of events in TTBar + ST (incl over and under) = ",Top_Histo.Integral(0,Top_Histo.GetNbinsX()+1))
+			print ("Number of events in rest of the backgrounds (incl over and under) = ",Others_Histo.Integral(0,Others_Histo.GetNbinsX()+1))
+			print ("Total Background (incl over and under) = ",Top_Histo.Integral(0,Top_Histo.GetNbinsX()+1) + Others_Histo.Integral(0,Others_Histo.GetNbinsX()+1))
+			#print ("Number of events for the 1 TeV (incl over and under) = ",Signal_Histo[0].Integral(0,Signal_Histo[0].GetNbinsX()+1))
+			#print ("Number of events for the 2 TeV (incl over and under) = ",Signal_Histo[1].Integral(0,Signal_Histo[1].GetNbinsX()+1))
+			#print ("Number of events for the 3 TeV (incl over and under) = ",Signal_Histo[2].Integral(0,Signal_Histo[2].GetNbinsX()+1))
+			#print ("Number of events for the 4 TeV (incl over and under) = ",Signal_Histo[3].Integral(0,Signal_Histo[3].GetNbinsX()+1))
+			print ("Number of events for the 1.0 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-1000"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-1000"].HistogramName.GetNbinsX()+1))
+			print ("Number of events for the 1.2 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-1200"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-1200"].HistogramName.GetNbinsX()+1))
+			print ("Number of events for the 1.4 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-1400"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-1400"].HistogramName.GetNbinsX()+1))
+			print ("Number of events for the 1.6 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-1600"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-1600"].HistogramName.GetNbinsX()+1))
+			print ("Number of events for the 1.8 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-1800"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-1800"].HistogramName.GetNbinsX()+1))
+			print ("Number of events for the 2.0 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-2000"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-2000"].HistogramName.GetNbinsX()+1))
+			print ("Number of events for the 2.5 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-2500"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-2500"].HistogramName.GetNbinsX()+1))
+			print ("Number of events for the 3.0 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-3000"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-3000"].HistogramName.GetNbinsX()+1))
+			print ("Number of events for the 3.5 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-3500"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-3500"].HistogramName.GetNbinsX()+1))
+			print ("Number of events for the 4.0 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-4000"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-4000"].HistogramName.GetNbinsX()+1))
+			print ("Number of events for the 4.5 TeV (incl over and under) = ",SignalObjects["RadionTohhTohtatahbb_narrow_M-4500"].HistogramName.Integral(0,SignalObjects["RadionTohhTohtatahbb_narrow_M-4500"].HistogramName.GetNbinsX()+1))
+			
+			#print ("Number of events for the 2 TeV (incl over and under) = ",Signal_Histo[1].Integral(0,Signal_Histo[1].GetNbinsX()+1))
+			#print ("Number of events for the 3 TeV (incl over and under) = ",Signal_Histo[2].Integral(0,Signal_Histo[2].GetNbinsX()+1))
+			#print ("Number of events for the 4 TeV (incl over and under) = ",Signal_Histo[3].Integral(0,Signal_Histo[3].GetNbinsX()+1))
+			print ("Number of events of Data (incl over and under) = ",Data_Histo.Integral(0,Data_Histo.GetNbinsX()+1))			
+		if (systematics!=None):
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-1000"].HistogramName,"radion1000_"+systematic+var)
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-1200"].HistogramName,"radion1200_"+systematic+var)
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-1400"].HistogramName,"radion1400_"+systematic+var)
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-1600"].HistogramName,"radion1600_"+systematic+var)
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-1800"].HistogramName,"radion1800_"+systematic+var)
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-2000"].HistogramName,"radion2000_"+systematic+var)
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-2500"].HistogramName,"radion2500_"+systematic+var)
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-3000"].HistogramName,"radion3000_"+systematic+var)
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-3500"].HistogramName,"radion3500_"+systematic+var)
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-4000"].HistogramName,"radion4000_"+systematic+var)
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-4500"].HistogramName,"radion4500_"+systematic+var)
+			RootFiledir.WriteObject(Top_Histo,"top_"+systematic+var)
+			RootFiledir.WriteObject(Others_Histo,"others_"+systematic+var)
+		else:
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-1000"].HistogramName,"radion1000")
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-1200"].HistogramName,"radion1200")
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-1400"].HistogramName,"radion1400")
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-1600"].HistogramName,"radion1600")
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-1800"].HistogramName,"radion1800")			
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-2000"].HistogramName,"radion2000")
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-2500"].HistogramName,"radion2500")
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-3000"].HistogramName,"radion3000")
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-3500"].HistogramName,"radion3500")
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-4000"].HistogramName,"radion4000")
+			RootFiledir.WriteObject(SignalObjects["RadionTohhTohtatahbb_narrow_M-4500"].HistogramName,"radion4500")
+
+			RootFiledir.WriteObject(Top_Histo,"top")
+			RootFiledir.WriteObject(Others_Histo,"others")
+			RootFiledir.WriteObject(Data_Histo,"data_obs")
+
+		del DatasetObjects
+		del SignalObjects
+
+	print("This is additional selections = ", additionalSelections)
+	CreateClubAndStoreHists(DatasetNameList,SignalNameList,Weight_signal,Weight_bkg,verbose=True)
+
+	#Now brace ourselves for the systematics
+	print (">>>Next store histograms for the systematics>>>>>")
+	variation = ["Up","Down"]
+	#systematicslist = ["pileupWeight","triggerWeight","electronIDWeight","electronRecoWeight","muonIDWeight","muonIsoWeight","HPStauIDWeight"]
+	#The OG list
+	#systematicslist = ["pileup","trigger","electronID","electronReco","muonID","muonIso","HPStauID"]
+	#List for the RelIso test - since the ElectronID and MuonIso could not be applied.
+	systematicslist = ["pileup","trigger","electronReco","muonID","HPStauID"]
+
+	for systematic in systematicslist:
+		for var in variation:
+			#First modify the event weight string
+			if var == "Up":
+				WeightVar_signal = Weight_signal.replace("FinalWeighting","FinalWeighting_"+systematic+"Weight_UP")
+				WeightVar_bkg = Weight_bkg.replace("FinalWeighting","FinalWeighting_"+systematic+"Weight_UP")
+			elif var == "Down":
+				WeightVar_signal = Weight_signal.replace("FinalWeighting","FinalWeighting_"+systematic+"Weight_DOWN")
+				WeightVar_bkg = Weight_bkg.replace("FinalWeighting","FinalWeighting_"+systematic+"Weight_DOWN")
+			
+			print ("Weight string for ",systematic," ",var," is = ",WeightVar_signal, WeightVar_bkg)
+			CreateClubAndStoreHists(DatasetNameList,SignalNameList,WeightVar_signal,WeightVar_bkg,systematics=systematic,var=var)
+
+	#Now brace ourselves for the unorthodox systematics
+	systematicsUnortholist = ["HbbLoose"]
+	for systematic in systematicsUnortholist:
+		for var in variation:
+			if var == "Up":
+				WeightVar_signal = Weight_signal.replace(systematic+"Weight",systematic+"Weight"+"Up")
+				WeightVar_bkg = Weight_bkg.replace(systematic+"Weight",systematic+"Weight"+"Up")
+			elif var == "Down":
+				WeightVar_signal = Weight_signal.replace(systematic+"Weight",systematic+"Weight"+"Down")
+				WeightVar_bkg = Weight_bkg.replace(systematic+"Weight",systematic+"Weight"+"Down")
+			
+			print ("Weight string for ",systematic," ",var," is = ",WeightVar_signal, WeightVar_bkg)
+			CreateClubAndStoreHists(DatasetNameList,SignalNameList,WeightVar_signal,WeightVar_bkg,systematics=systematic,var=var)
+
+
+	outputRootFile.Close()
+			
+
+
+
+
+
+
+
+
+	
+if __name__ == '__main__':
+	main()
+
+
