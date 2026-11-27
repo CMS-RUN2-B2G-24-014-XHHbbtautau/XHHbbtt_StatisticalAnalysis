@@ -1,0 +1,16 @@
+imax    1 number of bins
+jmax    2 number of processes minus 1
+kmax    * number of nuisance parameters
+--------------------------------------------------------------------------------
+shapes * mt_2016 2016_allHists_SignalRegion_1fb_bin60gevTrigCheck.root mt_2016/$PROCESS mt_2016/$PROCESS_$SYSTEMATIC
+shapes radion mt_2016 2016_allHists_SignalRegion_1fb_bin60gevTrigCheck.root mt_2016/radion$MASS mt_2016/radion$MASS_$SYSTEMATIC
+--------------------------------------------------------------------------------
+bin          mt_2016         
+observation  26.0            
+--------------------------------------------------------------------------------
+bin                    mt_2016         mt_2016         mt_2016         
+process                top             others          radion          
+process                1               2               0               
+rate                   29.4999         2.36752         1.14682         
+--------------------------------------------------------------------------------
+mt_2016 autoMCStats 50 0 1

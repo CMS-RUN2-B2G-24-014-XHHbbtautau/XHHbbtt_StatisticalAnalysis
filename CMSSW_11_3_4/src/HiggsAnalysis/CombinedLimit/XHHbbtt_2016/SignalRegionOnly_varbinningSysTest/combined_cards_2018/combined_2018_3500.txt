@@ -1,0 +1,57 @@
+Combination of SignalRegionOnly_varbinningSysTest/datacards_2018/tt_2018_3500.txt  SignalRegionOnly_varbinningSysTest/datacards_2018/lt_2018_3500.txt
+imax 2 number of bins
+jmax 2 number of processes minus 1
+kmax 37 number of nuisance parameters
+----------------------------------------------------------------------------------------------------------------------------------
+shapes *       ch1     SignalRegionOnly_varbinningSysTest/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root tt_2018/$PROCESS tt_2018/$PROCESS_$SYSTEMATIC
+shapes radion  ch1     SignalRegionOnly_varbinningSysTest/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root tt_2018/radion$MASS tt_2018/radion$MASS_$SYSTEMATIC
+shapes *       ch2     SignalRegionOnly_varbinningSysTest/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root lt_2018/$PROCESS lt_2018/$PROCESS_$SYSTEMATIC
+shapes radion  ch2     SignalRegionOnly_varbinningSysTest/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root lt_2018/radion$MASS lt_2018/radion$MASS_$SYSTEMATIC
+----------------------------------------------------------------------------------------------------------------------------------
+bin          ch1    ch2  
+observation  28     100  
+----------------------------------------------------------------------------------------------------------------------------------
+bin                                            ch1      ch1      ch1      ch2      ch2      ch2    
+process                                        radion   top      others   radion   top      others 
+process                                        0        1        2        0        1        2      
+rate                                           5.6516   23.0705  2.32487  4.95026  107.4    7.73647
+----------------------------------------------------------------------------------------------------------------------------------
+Unclust                 shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+btagmediumWeightbc      shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+btagmediumWeightbc2018   shape                 1.0      1.0      1.0      1.0      1.0      1.0    
+btagmediumWeightlight   shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+btagmediumWeightlight2018   shape              1.0      1.0      1.0      1.0      1.0      1.0    
+eleidWeight             shape                  -        -        -        1.0      1.0      1.0    
+elerecoWeight           shape                  -        -        -        1.0      1.0      1.0    
+ewkWDeborahsWeight      shape                  -        -        1.0      -        -        1.0    
+ewkZDeborahsWeight      shape                  -        -        1.0      -        -        1.0    
+hbblooseWeight          shape                  1.0      -        -        1.0      -        -      
+hpstauidWeight          shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jer                     shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesAbsolute             shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesAbsolute_2018        shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesBBEC1                shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesBBEC1_2018           shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesEC2                  shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesEC2_2018             shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesFlavorQCD            shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesHF                   shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesHF_2018              shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesRelativeBal          shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+jesRelativeSample_2018   shape                 1.0      1.0      1.0      1.0      1.0      1.0    
+lumi                    lnN                    1.015    1.015    1.015    1.015    1.015    1.015  
+lumi_1718               lnN                    1.002    1.002    1.002    1.002    1.002    1.002  
+metsfWeight             shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+muonidWeight            shape                  -        -        -        1.0      1.0      1.0    
+muonisoWeight           shape                  -        -        -        1.0      1.0      1.0    
+pdf                     shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+pileupcorrWeight        shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+qcdWWeightFac           shape                  -        -        1.0      -        -        1.0    
+qcdWWeightRen           shape                  -        -        1.0      -        -        1.0    
+qcdZTo2LWeightFac       shape                  -        -        1.0      -        -        1.0    
+qcdZTo2LWeightRen       shape                  -        -        1.0      -        -        1.0    
+qcdscalefacto           shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+qcdscalerenorm          shape                  1.0      1.0      1.0      1.0      1.0      1.0    
+topptWeight             shape                  -        1.0      -        -        1.0      -      
+ch1 autoMCStats 50 0 1
+ch2 autoMCStats 50 0 1

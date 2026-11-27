@@ -1,0 +1,16 @@
+imax    1 number of bins
+jmax    2 number of processes minus 1
+kmax    * number of nuisance parameters
+--------------------------------------------------------------------------------
+shapes * CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR YEAR_2018_RANGE_1650_1800_SignalRegion_MASSPOINT_1200_1fb_varbin.root CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR/$PROCESS CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR/$PROCESS_$SYSTEMATIC
+shapes radion CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR YEAR_2018_RANGE_1650_1800_SignalRegion_MASSPOINT_1200_1fb_varbin.root CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR/radion$MASS CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR/radion$MASS_$SYSTEMATIC
+--------------------------------------------------------------------------------
+bin          CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR 
+observation  3.0             
+--------------------------------------------------------------------------------
+bin                    CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR 
+process                top             others          radion          
+process                1               2               0               
+rate                   2.05879         0.372701        0.00295365      
+--------------------------------------------------------------------------------
+CHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR autoMCStats 50 0 1

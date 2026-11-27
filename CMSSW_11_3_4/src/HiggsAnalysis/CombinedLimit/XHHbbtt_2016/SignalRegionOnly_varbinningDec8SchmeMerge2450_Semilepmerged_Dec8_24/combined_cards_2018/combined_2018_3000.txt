@@ -1,0 +1,20 @@
+Combination of SignalRegionOnly_varbinningDec8SchmeMerge2450_Semilepmerged_Dec8_24/datacards_2018/tt_2018_3000.txt  SignalRegionOnly_varbinningDec8SchmeMerge2450_Semilepmerged_Dec8_24/datacards_2018/lt_2018_3000.txt
+imax 2 number of bins
+jmax 2 number of processes minus 1
+kmax 0 number of nuisance parameters
+----------------------------------------------------------------------------------------------------------------------------------
+shapes *       ch1     SignalRegionOnly_varbinningDec8SchmeMerge2450_Semilepmerged_Dec8_24/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root tt_2018/$PROCESS tt_2018/$PROCESS_$SYSTEMATIC
+shapes radion  ch1     SignalRegionOnly_varbinningDec8SchmeMerge2450_Semilepmerged_Dec8_24/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root tt_2018/radion$MASS tt_2018/radion$MASS_$SYSTEMATIC
+shapes *       ch2     SignalRegionOnly_varbinningDec8SchmeMerge2450_Semilepmerged_Dec8_24/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root lt_2018/$PROCESS lt_2018/$PROCESS_$SYSTEMATIC
+shapes radion  ch2     SignalRegionOnly_varbinningDec8SchmeMerge2450_Semilepmerged_Dec8_24/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root lt_2018/radion$MASS lt_2018/radion$MASS_$SYSTEMATIC
+----------------------------------------------------------------------------------------------------------------------------------
+bin          ch1    ch2  
+observation  28     100  
+----------------------------------------------------------------------------------------------------------------------------------
+bin          ch1      ch1      ch1      ch2      ch2      ch2    
+process      radion   top      others   radion   top      others 
+process      0        1        2        0        1        2      
+rate         4.99114  23.0705  2.32487  5.31919  107.4    7.73647
+----------------------------------------------------------------------------------------------------------------------------------
+ch1 autoMCStats 50 0 1
+ch2 autoMCStats 50 0 1

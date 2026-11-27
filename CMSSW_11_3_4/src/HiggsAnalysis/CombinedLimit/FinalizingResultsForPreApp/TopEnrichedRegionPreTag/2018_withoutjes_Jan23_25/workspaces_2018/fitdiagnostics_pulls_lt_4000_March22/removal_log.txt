@@ -1,0 +1,1 @@
+Line 34: prop_binCHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR_RadionSignal_4000_bin0      * +0.40, 0.96*     * +0.40, 0.96*       -0.00 -> prop_binCHANNEL_lt_YEAR_2018_RANGE_1650_1800_SR_RadionSignal_4000_bin0       +0.40, 0.96      +0.40, 0.96       -0.00

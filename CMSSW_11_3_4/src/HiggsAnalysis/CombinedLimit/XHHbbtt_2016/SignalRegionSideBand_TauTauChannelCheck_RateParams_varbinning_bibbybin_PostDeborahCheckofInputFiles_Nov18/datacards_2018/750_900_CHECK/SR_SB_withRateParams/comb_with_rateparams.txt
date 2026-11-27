@@ -1,0 +1,22 @@
+Combination of CHANNEL_tt_YEAR_2018_RANGE_750_900_SB_RadionSignal_1000.txt  CHANNEL_tt_YEAR_2018_RANGE_750_900_SR_RadionSignal_1000.txt
+imax 2 number of bins
+jmax 2 number of processes minus 1
+kmax 0 number of nuisance parameters
+----------------------------------------------------------------------------------------------------------------------------------
+shapes *       ch1     YEAR_2018_RANGE_750_900_SideBand_MASSPOINT_1000_1fb_varbin.root CHANNEL_tt_YEAR_2018_RANGE_750_900_SB/$PROCESS CHANNEL_tt_YEAR_2018_RANGE_750_900_SB/$PROCESS_$SYSTEMATIC
+shapes radion  ch1     YEAR_2018_RANGE_750_900_SideBand_MASSPOINT_1000_1fb_varbin.root CHANNEL_tt_YEAR_2018_RANGE_750_900_SB/radion$MASS CHANNEL_tt_YEAR_2018_RANGE_750_900_SB/radion$MASS_$SYSTEMATIC
+shapes *       ch2     YEAR_2018_RANGE_750_900_SignalRegion_MASSPOINT_1000_1fb_varbin.root CHANNEL_tt_YEAR_2018_RANGE_750_900_SR/$PROCESS CHANNEL_tt_YEAR_2018_RANGE_750_900_SR/$PROCESS_$SYSTEMATIC
+shapes radion  ch2     YEAR_2018_RANGE_750_900_SignalRegion_MASSPOINT_1000_1fb_varbin.root CHANNEL_tt_YEAR_2018_RANGE_750_900_SR/radion$MASS CHANNEL_tt_YEAR_2018_RANGE_750_900_SR/radion$MASS_$SYSTEMATIC
+----------------------------------------------------------------------------------------------------------------------------------
+bin          ch1    ch2  
+observation  18     12   
+----------------------------------------------------------------------------------------------------------------------------------
+bin          ch1        ch1        ch1        ch2        ch2        ch2      
+process      radion     top        others     radion     top        others   
+process      0          1          2          0          1          2        
+rate         0.0173121  12.4047    1.15631    0.211459   7.81974    0.576346 
+----------------------------------------------------------------------------------------------------------------------------------
+rate_top_tt_2018_750_900  rateParam ch1 top 1. [0.01,3]
+rate_top_tt_2018_750_900  rateParam ch2 top 1. [0.01,3]
+ch1 autoMCStats 50 0 1
+ch2 autoMCStats 50 0 1

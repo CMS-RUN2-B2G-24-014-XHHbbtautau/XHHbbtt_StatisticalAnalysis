@@ -1,0 +1,23 @@
+Combination of SignalRegionOnly_varbinning_RelIsoCheck_Nov10/datacards_2018/tt_2018_1000.txt  SignalRegionOnly_varbinning_RelIsoCheck_Nov10/datacards_2018/et_2018_1000.txt  SignalRegionOnly_varbinning_RelIsoCheck_Nov10/datacards_2018/mt_2018_1000.txt
+imax 3 number of bins
+jmax 2 number of processes minus 1
+kmax 0 number of nuisance parameters
+----------------------------------------------------------------------------------------------------------------------------------
+shapes *       ch1     SignalRegionOnly_varbinning_RelIsoCheck_Nov10/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root tt_2018/$PROCESS tt_2018/$PROCESS_$SYSTEMATIC
+shapes radion  ch1     SignalRegionOnly_varbinning_RelIsoCheck_Nov10/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root tt_2018/radion$MASS tt_2018/radion$MASS_$SYSTEMATIC
+shapes *       ch2     SignalRegionOnly_varbinning_RelIsoCheck_Nov10/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root et_2018/$PROCESS et_2018/$PROCESS_$SYSTEMATIC
+shapes radion  ch2     SignalRegionOnly_varbinning_RelIsoCheck_Nov10/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root et_2018/radion$MASS et_2018/radion$MASS_$SYSTEMATIC
+shapes *       ch3     SignalRegionOnly_varbinning_RelIsoCheck_Nov10/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root mt_2018/$PROCESS mt_2018/$PROCESS_$SYSTEMATIC
+shapes radion  ch3     SignalRegionOnly_varbinning_RelIsoCheck_Nov10/datacards_2018/2018_allHists_SignalRegion_1fb_varbin.root mt_2018/radion$MASS mt_2018/radion$MASS_$SYSTEMATIC
+----------------------------------------------------------------------------------------------------------------------------------
+bin          ch1    ch2    ch3  
+observation  28     45     70   
+----------------------------------------------------------------------------------------------------------------------------------
+bin          ch1       ch1       ch1       ch2       ch2       ch2       ch3       ch3       ch3     
+process      radion    top       others    radion    top       others    radion    top       others  
+process      0         1         2         0         1         2         0         1         2       
+rate         0.904523  23.2851   2.37685   0.984381  55.3857   4.74006   1.09204   69.7277   5.09727 
+----------------------------------------------------------------------------------------------------------------------------------
+ch1 autoMCStats 50 0 1
+ch2 autoMCStats 50 0 1
+ch3 autoMCStats 50 0 1

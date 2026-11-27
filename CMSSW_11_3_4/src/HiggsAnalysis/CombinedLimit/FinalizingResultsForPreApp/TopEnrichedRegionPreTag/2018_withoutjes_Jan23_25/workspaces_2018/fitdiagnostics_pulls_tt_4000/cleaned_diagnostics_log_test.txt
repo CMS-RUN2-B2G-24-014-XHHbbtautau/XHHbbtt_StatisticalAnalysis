@@ -1,0 +1,4 @@
+name                                              b-only fit            s+b fit         rho
+Unclust                                          -0.00, 1.00        +0.00, 1.00       +0.00
+prop_binCHANNEL_tt_YEAR_2018_RANGE_1350_1500_SR_RadionSignal_4000_bin0_others       -0.00, 0.59      -0.00, 0.59       -0.01
+prop_binCHANNEL_tt_YEAR_2018_RANGE_1350_1500_SR_RadionSignal_4000_bin0_top         +0.00, 1.00        -0.00, 1.00       -0.00

@@ -1,0 +1,16 @@
+imax    1 number of bins
+jmax    2 number of processes minus 1
+kmax    * number of nuisance parameters
+--------------------------------------------------------------------------------
+shapes * lt_2018 2018_allHists_SignalRegion_1fb_varbin.root lt_2018/$PROCESS lt_2018/$PROCESS_$SYSTEMATIC
+shapes radion lt_2018 2018_allHists_SignalRegion_1fb_varbin.root lt_2018/radion$MASS lt_2018/radion$MASS_$SYSTEMATIC
+--------------------------------------------------------------------------------
+bin          lt_2018         
+observation  100.0           
+--------------------------------------------------------------------------------
+bin                    lt_2018         lt_2018         lt_2018         
+process                top             others          radion          
+process                1               2               0               
+rate                   107.4           7.73647         3.86708         
+--------------------------------------------------------------------------------
+lt_2018 autoMCStats 50 0 1

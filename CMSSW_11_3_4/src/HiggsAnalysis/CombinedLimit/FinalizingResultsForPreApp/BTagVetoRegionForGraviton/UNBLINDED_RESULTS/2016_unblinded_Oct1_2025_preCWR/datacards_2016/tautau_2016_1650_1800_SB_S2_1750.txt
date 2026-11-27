@@ -1,0 +1,52 @@
+imax    1 number of bins
+jmax    2 number of processes minus 1
+kmax    * number of nuisance parameters
+--------------------------------------------------------------------------------
+shapes * tautau_2016_1650_1800_SB YEAR_2016_RANGE_1650_1800_SideBand_MASSPOINT_1750_1fb_varbin.root tautau_2016_1650_1800_SB/$PROCESS tautau_2016_1650_1800_SB/$PROCESS_$SYSTEMATIC
+shapes graviton tautau_2016_1650_1800_SB YEAR_2016_RANGE_1650_1800_SideBand_MASSPOINT_1750_1fb_varbin.root tautau_2016_1650_1800_SB/graviton$MASS tautau_2016_1650_1800_SB/graviton$MASS_$SYSTEMATIC
+--------------------------------------------------------------------------------
+bin          tautau_2016_1650_1800_SB 
+observation  0.0             
+--------------------------------------------------------------------------------
+bin                               tautau_2016_1650_1800_SB tautau_2016_1650_1800_SB tautau_2016_1650_1800_SB 
+process                           top             others          graviton        
+process                           1               2               0               
+rate                              0.597668        0.0515464       0.00232717      
+--------------------------------------------------------------------------------
+L1PreFiringWeight         lnN     -               1.01            1.01            
+Unclust                   lnN     -               1.01            1.01            
+boostedDeepTauid          lnN     -               1.2             1.2             
+btagmediumWeightbc        shape   -               1               1               
+btagmediumWeightbc2016    shape   -               1               1               
+btagmediumWeightlight     shape   -               1               1               
+btagmediumWeightlight2016 shape   -               1               1               
+ewkWDeborahsWeight        shape   -               1               -               
+ewkZDeborahsWeight        shape   -               1               -               
+hbblooseWeight            lnN     -               -               1.05            
+hpstauidWeight            shape   -               1               1               
+jer                       shape?  -               1.05            1               
+jesAbsolute               shape?  -               1.05            1               
+jesAbsolute_2016          shape?  -               1.05            1               
+jesBBEC1                  shape?  -               1.05            1               
+jesBBEC1_2016             lnN     -               1.02            1.02            
+jesEC2                    lnN     -               1.02            1.02            
+jesEC2_2016               lnN     -               1.02            1.02            
+jesFlavorQCD              lnN     -               1.02            1.02            
+jesHF                     lnN     -               1.02            1.02            
+jesHF_2016                lnN     -               1.02            1.02            
+jesRelativeBal            lnN     -               1.05            1.05            
+jesRelativeSample_2016    shape?  -               1.05            1               
+lumi2016                  lnN     -               1.01            1.01            
+lumi_161718               lnN     -               1.006           1.006           
+metsfWeight               lnN     -               1.012           1.012           
+pdf                       shape   -               1               1               
+pileupcorrWeight          shape?  -               1.15            1               
+qcdWWeightFac             shape   -               1               -               
+qcdWWeightRen             shape   -               1               -               
+qcdZTo2LWeightFac         shape   -               1               -               
+qcdZTo2LWeightRen         shape   -               1               -               
+qcdscalefacto             shape   -               1               1               
+qcdscalerenorm            shape   -               1               1               
+tes                       shape?  -               1.1             1               
+rate_top_tautau_2016_1650_1800 rateParam tautau_2016_1650_1800_SB top 1.0 [0.01,10]
+tautau_2016_1650_1800_SB autoMCStats 50 0 1
