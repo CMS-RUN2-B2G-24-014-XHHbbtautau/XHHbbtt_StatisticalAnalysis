@@ -1,0 +1,23 @@
+Combination of tt_2018=tt_2018_1800.txt  et_2018=et_2018_1800.txt  mt_2018=mt_2018_1800.txt
+imax 3 number of bins
+jmax 2 number of processes minus 1
+kmax 0 number of nuisance parameters
+----------------------------------------------------------------------------------------------------------------------------------
+shapes *        et_2018  2018_allHists_SignalRegion_1fb_bin60gev.root et_2018/$PROCESS et_2018/$PROCESS_$SYSTEMATIC
+shapes radion   et_2018  2018_allHists_SignalRegion_1fb_bin60gev.root et_2018/radion$MASS et_2018/radion$MASS_$SYSTEMATIC
+shapes *        mt_2018  2018_allHists_SignalRegion_1fb_bin60gev.root mt_2018/$PROCESS mt_2018/$PROCESS_$SYSTEMATIC
+shapes radion   mt_2018  2018_allHists_SignalRegion_1fb_bin60gev.root mt_2018/radion$MASS mt_2018/radion$MASS_$SYSTEMATIC
+shapes *        tt_2018  2018_allHists_SignalRegion_1fb_bin60gev.root tt_2018/$PROCESS tt_2018/$PROCESS_$SYSTEMATIC
+shapes radion   tt_2018  2018_allHists_SignalRegion_1fb_bin60gev.root tt_2018/radion$MASS tt_2018/radion$MASS_$SYSTEMATIC
+----------------------------------------------------------------------------------------------------------------------------------
+bin          tt_2018  et_2018  mt_2018
+observation  28       38       64     
+----------------------------------------------------------------------------------------------------------------------------------
+bin          tt_2018  tt_2018  tt_2018  et_2018  et_2018  et_2018  mt_2018  mt_2018  mt_2018
+process      radion   top      others   radion   top      others   radion   top      others 
+process      0        1        2        0        1        2        0        1        2      
+rate         3.17486  23.1691  2.43162  2.49794  47.1501  3.80497  2.54009  59.8143  4.08489
+----------------------------------------------------------------------------------------------------------------------------------
+tt_2018 autoMCStats 50 0 1
+et_2018 autoMCStats 50 0 1
+mt_2018 autoMCStats 50 0 1

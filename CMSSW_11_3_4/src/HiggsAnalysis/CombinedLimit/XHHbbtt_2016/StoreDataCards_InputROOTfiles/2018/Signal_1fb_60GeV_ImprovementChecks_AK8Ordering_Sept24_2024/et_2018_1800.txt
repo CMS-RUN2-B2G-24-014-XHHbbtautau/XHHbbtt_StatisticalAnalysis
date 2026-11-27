@@ -1,0 +1,16 @@
+imax    1 number of bins
+jmax    2 number of processes minus 1
+kmax    * number of nuisance parameters
+--------------------------------------------------------------------------------
+shapes * et_2018 2018_AK8ScoreOrdering_allHists_SignalRegion_1fb_bin60gev.root et_2018/$PROCESS et_2018/$PROCESS_$SYSTEMATIC
+shapes radion et_2018 2018_AK8ScoreOrdering_allHists_SignalRegion_1fb_bin60gev.root et_2018/radion$MASS et_2018/radion$MASS_$SYSTEMATIC
+--------------------------------------------------------------------------------
+bin          et_2018         
+observation  46.0            
+--------------------------------------------------------------------------------
+bin                    et_2018         et_2018         et_2018         
+process                top             others          radion          
+process                1               2               0               
+rate                   55.7992         4.05067         2.67781         
+--------------------------------------------------------------------------------
+et_2018 autoMCStats 50 0 1

@@ -1,0 +1,20 @@
+Combination of et_2016APV=et_2016APV_2500.txt  mt_2016APV=mt_2016APV_2500.txt
+imax 2 number of bins
+jmax 2 number of processes minus 1
+kmax 0 number of nuisance parameters
+----------------------------------------------------------------------------------------------------------------------------------
+shapes *           et_2016APV  2016APV_allHists_SignalRegion_1fb_bin60gev.root et_2016APV/$PROCESS et_2016APV/$PROCESS_$SYSTEMATIC
+shapes radion      et_2016APV  2016APV_allHists_SignalRegion_1fb_bin60gev.root et_2016APV/radion$MASS et_2016APV/radion$MASS_$SYSTEMATIC
+shapes *           mt_2016APV  2016APV_allHists_SignalRegion_1fb_bin60gev.root mt_2016APV/$PROCESS mt_2016APV/$PROCESS_$SYSTEMATIC
+shapes radion      mt_2016APV  2016APV_allHists_SignalRegion_1fb_bin60gev.root mt_2016APV/radion$MASS mt_2016APV/radion$MASS_$SYSTEMATIC
+----------------------------------------------------------------------------------------------------------------------------------
+bin          et_2016APV  mt_2016APV
+observation  19          38        
+----------------------------------------------------------------------------------------------------------------------------------
+bin          et_2016APV  et_2016APV  et_2016APV  mt_2016APV  mt_2016APV  mt_2016APV
+process      radion      top         others      radion      top         others    
+process      0           1           2           0           1           2         
+rate         1.12927     28.2299     1.49503     1.23792     42.8652     3.44783   
+----------------------------------------------------------------------------------------------------------------------------------
+et_2016APV autoMCStats 50 0 1
+mt_2016APV autoMCStats 50 0 1

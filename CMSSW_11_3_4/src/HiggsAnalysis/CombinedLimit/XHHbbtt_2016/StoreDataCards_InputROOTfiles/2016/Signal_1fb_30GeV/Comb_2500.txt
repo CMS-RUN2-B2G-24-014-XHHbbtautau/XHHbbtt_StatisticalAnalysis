@@ -1,0 +1,23 @@
+Combination of tt=tt_2500.txt  et=et_2500.txt  mt=mt_2500.txt
+imax 3 number of bins
+jmax 2 number of processes minus 1
+kmax 0 number of nuisance parameters
+----------------------------------------------------------------------------------------------------------------------------------
+shapes *       et      xhhbbtt.input.root et/$PROCESS et/$PROCESS_$SYSTEMATIC
+shapes radion  et      xhhbbtt.input.root et/radion$MASS et/radion$MASS_$SYSTEMATIC
+shapes *       mt      xhhbbtt.input.root mt/$PROCESS mt/$PROCESS_$SYSTEMATIC
+shapes radion  mt      xhhbbtt.input.root mt/radion$MASS mt/radion$MASS_$SYSTEMATIC
+shapes *       tt      xhhbbtt.input.root tt/$PROCESS tt/$PROCESS_$SYSTEMATIC
+shapes radion  tt      xhhbbtt.input.root tt/radion$MASS tt/radion$MASS_$SYSTEMATIC
+----------------------------------------------------------------------------------------------------------------------------------
+bin          tt     et     mt   
+observation  13     18     26   
+----------------------------------------------------------------------------------------------------------------------------------
+bin          tt        tt        tt        et        et        et        mt        mt        mt      
+process      radion    top       others    radion    top       others    radion    top       others  
+process      0         1         2         0         1         2         0         1         2       
+rate         1.49102   10.7729   3.40422   0.952291  19.6325   1.05782   1.07873   30.1174   2.36752 
+----------------------------------------------------------------------------------------------------------------------------------
+tt autoMCStats 50 0 1
+et autoMCStats 50 0 1
+mt autoMCStats 50 0 1
