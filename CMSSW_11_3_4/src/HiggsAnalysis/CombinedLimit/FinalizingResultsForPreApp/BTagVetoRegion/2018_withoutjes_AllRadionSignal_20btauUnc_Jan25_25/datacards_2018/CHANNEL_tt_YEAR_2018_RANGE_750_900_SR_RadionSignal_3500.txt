@@ -1,0 +1,40 @@
+imax    1 number of bins
+jmax    2 number of processes minus 1
+kmax    * number of nuisance parameters
+--------------------------------------------------------------------------------
+shapes * CHANNEL_tt_YEAR_2018_RANGE_750_900_SR YEAR_2018_RANGE_750_900_SignalRegion_MASSPOINT_3500_1fb_varbin.root CHANNEL_tt_YEAR_2018_RANGE_750_900_SR/$PROCESS CHANNEL_tt_YEAR_2018_RANGE_750_900_SR/$PROCESS_$SYSTEMATIC
+shapes radion CHANNEL_tt_YEAR_2018_RANGE_750_900_SR YEAR_2018_RANGE_750_900_SignalRegion_MASSPOINT_3500_1fb_varbin.root CHANNEL_tt_YEAR_2018_RANGE_750_900_SR/radion$MASS CHANNEL_tt_YEAR_2018_RANGE_750_900_SR/radion$MASS_$SYSTEMATIC
+--------------------------------------------------------------------------------
+bin          CHANNEL_tt_YEAR_2018_RANGE_750_900_SR 
+observation  12.0            
+--------------------------------------------------------------------------------
+bin                               CHANNEL_tt_YEAR_2018_RANGE_750_900_SR CHANNEL_tt_YEAR_2018_RANGE_750_900_SR CHANNEL_tt_YEAR_2018_RANGE_750_900_SR 
+process                           top             others          radion          
+process                           1               2               0               
+rate                              7.32717         0.626325        4.40277e-05     
+--------------------------------------------------------------------------------
+Unclust                   lnN     1.01            1.01            1.01            
+boostedDeepTauid          lnN     1.2             1.2             1.2             
+btagmediumWeightbc        shape   1               1               1               
+btagmediumWeightbc2018    shape   1               1               1               
+btagmediumWeightlight     shape   1               1               1               
+btagmediumWeightlight2018 shape   1               1               1               
+ewkWDeborahsWeight        shape   -               1               -               
+ewkZDeborahsWeight        shape   -               1               -               
+hbblooseWeight            lnN     -               -               1.05            
+hpstauidWeight            shape   1               1               1               
+jer                       lnN     1.01            1.01            1.01            
+lumi2018                  lnN     1.015           1.015           1.015           
+lumi_161718               lnN     1.02            1.02            1.02            
+metsfWeight               lnN     1.012           1.012           1.012           
+pdf                       shape   1               1               1               
+pileupcorrWeight          shape   1               1               1               
+qcdWWeightFac             shape   -               1               -               
+qcdWWeightRen             shape   -               1               -               
+qcdZTo2LWeightFac         shape   -               1               -               
+qcdZTo2LWeightRen         shape   -               1               -               
+qcdscalefacto             shape   1               1               1               
+qcdscalerenorm            shape   1               1               1               
+topptWeight               shape   1               -               -               
+rate_top_tt_2018_750_900 rateParam CHANNEL_tt_YEAR_2018_RANGE_750_900_SR top 1.0 [0.01,3]
+CHANNEL_tt_YEAR_2018_RANGE_750_900_SR autoMCStats 50 0 1

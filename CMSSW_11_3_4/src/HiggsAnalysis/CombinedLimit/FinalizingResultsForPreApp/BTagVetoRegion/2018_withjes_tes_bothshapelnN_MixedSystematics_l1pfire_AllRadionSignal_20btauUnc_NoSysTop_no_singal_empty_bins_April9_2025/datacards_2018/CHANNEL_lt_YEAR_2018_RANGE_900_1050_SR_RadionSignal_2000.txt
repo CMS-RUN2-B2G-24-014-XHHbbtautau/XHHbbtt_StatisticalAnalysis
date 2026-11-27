@@ -1,0 +1,53 @@
+imax    1 number of bins
+jmax    2 number of processes minus 1
+kmax    * number of nuisance parameters
+--------------------------------------------------------------------------------
+shapes * CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR YEAR_2018_RANGE_900_1050_SignalRegion_MASSPOINT_2000_1fb_varbin.root CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR/$PROCESS CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR/$PROCESS_$SYSTEMATIC
+shapes radion CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR YEAR_2018_RANGE_900_1050_SignalRegion_MASSPOINT_2000_1fb_varbin.root CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR/radion$MASS CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR/radion$MASS_$SYSTEMATIC
+--------------------------------------------------------------------------------
+bin          CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR 
+observation  31.0            
+--------------------------------------------------------------------------------
+bin                               CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR 
+process                           top             others          radion          
+process                           1               2               0               
+rate                              28.9003         2.00985         0.000449674     
+--------------------------------------------------------------------------------
+L1PreFiringWeight_Nom     lnN     -               1.01            1.01            
+Unclust                   lnN     -               1.01            1.01            
+boostedDeepTauid          lnN     -               1.2             1.2             
+btagmediumWeightbc        shape   -               1               1               
+btagmediumWeightbc2018    shape   -               1               1               
+btagmediumWeightlight     shape   -               1               1               
+btagmediumWeightlight2018 shape   -               1               1               
+ewkWDeborahsWeight        shape   -               1               -               
+ewkZDeborahsWeight        shape   -               1               -               
+hbblooseWeight            lnN     -               -               1.05            
+hpstauidWeight            shape   -               1               1               
+jer                       shape?  -               1.03            1               
+jesAbsolute               shape?  -               1.05            1               
+jesAbsolute_2018          shape?  -               1.03            1               
+jesBBEC1                  shape?  -               1.03            1               
+jesBBEC1_2018             lnN     -               1.02            1.02            
+jesEC2                    lnN     -               1.02            1.02            
+jesEC2_2018               lnN     -               1.02            1.02            
+jesFlavorQCD              lnN     -               1.02            1.02            
+jesHF                     lnN     -               1.02            1.02            
+jesHF_2018                lnN     -               1.02            1.02            
+jesRelativeBal            lnN     -               1.03            1.03            
+jesRelativeSample_2018    shape?  -               1.05            1               
+lumi2018                  lnN     -               1.015           1.015           
+lumi_161718               lnN     -               1.02            1.02            
+lumi_1718                 lnN     -               1.002           1.002           
+metsfWeight               lnN     -               1.012           1.012           
+pdf                       shape   -               1               1               
+pileupcorrWeight          shape?  -               1.05            1               
+qcdWWeightFac             shape   -               1               -               
+qcdWWeightRen             shape   -               1               -               
+qcdZTo2LWeightFac         shape   -               1               -               
+qcdZTo2LWeightRen         shape   -               1               -               
+qcdscalefacto             shape   -               1               1               
+qcdscalerenorm            shape   -               1               1               
+tes                       shape?  -               1.05            1               
+rate_top_lt_2018_900_1050 rateParam CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR top 1.0 [0.01,3]
+CHANNEL_lt_YEAR_2018_RANGE_900_1050_SR autoMCStats 50 0 1

@@ -1,0 +1,14 @@
+ <<< Combine >>> 
+ <<< v9.2.1 >>>
+>>> Random number generator seed is 123456
+>>> Method used is AsymptoticLimits
+
+ -- AsymptoticLimits ( CLs ) --
+Observed Limit: r < 22.3106
+Expected  2.5%: r < 9.4131
+Expected 16.0%: r < 13.7969
+Expected 50.0%: r < 22.3125
+Expected 84.0%: r < 38.1436
+Expected 97.5%: r < 64.1359
+
+Done in 0.56 min (cpu), 0.56 min (real)
