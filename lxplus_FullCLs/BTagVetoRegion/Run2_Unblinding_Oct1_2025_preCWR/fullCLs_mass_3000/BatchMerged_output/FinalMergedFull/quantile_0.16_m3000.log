@@ -1,0 +1,9 @@
+ <<< Combine >>> 
+ <<< v10.1.0 >>>
+>>> Random number generator seed is 123456
+>>> using the Profile Likelihood test statistic modified for upper limits (Q_LHC)
+>>> Method used is HybridNew
+
+ -- Hybrid New -- 
+Limit: r < 2.01697 +/- 0.00672026 @ 95% CL
+Done in 1.15 min (cpu), 1.16 min (real)
