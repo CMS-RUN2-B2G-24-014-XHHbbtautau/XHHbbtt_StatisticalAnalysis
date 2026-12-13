@@ -91,7 +91,8 @@ The workspaces `combined_run2_<M>.root` come from `Run2_unblinded_Oct1_2025_preC
 4. `MakeJsonFileFromAcombinationOfFullCLsAndAsymptotic/` → `FullCLs_plus_AsymptoticWidth_limits.json` / `FullCLs_limits_forPaper_summary_TEV.json`
    (the input of the HEPData Fig. 5: [B2G-24-014_HEPData](https://github.com/gparida/B2G-24-014_HEPData)). Paper plot: `plot_rootstyle_fullCLs.py` → `limit_plot_combined_FullCLs_paper.*`.
 
-The driver scripts are also kept in [gparida/FullCLs_scripts_XHbbtautau](https://github.com/gparida/FullCLs_scripts_XHbbtautau).
+Not all toys were submitted from this area. The Graviton toys (all mass points) and Radion 1000 and 1200 GeV were submitted by colleagues (mithakor: Graviton 1000–3000; cgalloni: Graviton 3500–4500 and Radion 1000, 1200) with [FullCLs_scripts_XHbbtautau](https://github.com/CMS-RUN2-B2G-24-014-XHHbbtautau/FullCLs_scripts_XHbbtautau) (`forApproval_spin2` / `forApproval_spin0` folders; Graviton in batches of 25 seeds). They used the same preCWR workspaces, and their outputs were collected here.
+The Graviton grid is `mass_grid_config_GravitonforApproval.txt` in that repo. Radion 1000 and 1200 used the 300-point grid (the other mass points used 600), which is why their toy outputs are half the size.
 
 | Left out | Size | Why |
 |---|---|---|
